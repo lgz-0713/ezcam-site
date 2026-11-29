@@ -1,0 +1,25 @@
+EZCAM - Behind the Trajectories (Remotion edition, 2026-11-12)
+
+Music A (default files, EZCAM-Behind-the-Trajectories-Remotion-v1.mp4 and -av1.mp4):
+"Cinematic Minimal Orchestral Percussion Trailer" (track 07) by Gregor Quendel - released under CC BY 4.0.
+From "Cinematic Trailer Music - Free Download", OpenGameArt:
+https://opengameart.org/sites/default/files/gregor_quendel_-_cinematic_trailer_music_-_free_download_-_mp3.zip
+https://creativecommons.org/licenses/by/4.0/
+Edits: the whole track from the film's first frame to the track's own ending (no cut, no loop), a 1.2 s safety fade at
+the very end; ducked under the narration; loudness normalization (linear, -16 LUFS integrated, true peak under -1.5 dBTP).
+
+Music B (alternative for review only, EZCAM-Behind-the-Trajectories-Remotion-v1-altmusic-av1.mp4):
+'Machinery of the Stars' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au
+https://www.scottbuckley.com.au/library/machinery-of-the-stars/
+https://creativecommons.org/licenses/by/4.0/
+Edits: the first 81 s with a 3.5 s closing fade; ducked under the narration; the same loudness normalization.
+
+Narration: synthetic voice, Kokoro-82M v1.0 (kokoro-onnx, Apache-2.0), voice af_heart. No sound effects.
+
+Type: Inter by The Inter Project Authors - SIL Open Font License 1.1 (https://github.com/rsms/inter).
+Motion: components adapted from WiseWong6/wise-motion (Apache-2.0), as in the Remotion edition of The Autonomous Eye.
+
+Pictures: recorded EZCAM-Data routes, replays and trajectory end frames. Research demonstration of EZCAM.
+
+CC BY 4.0 requires attribution: keep the credit line of the music actually used with any published copy of this video
+(for example in the description on YouTube or Bilibili).

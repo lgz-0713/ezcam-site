@@ -1,0 +1,7 @@
+Real Flight — EZCAM, version 2
+
+Music: "Machinery of the Stars" by Scott Buckley — https://www.scottbuckley.com.au/library/machinery-of-the-stars/ — CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Edited: source 7.31–54.45 s, 113.36–178.26 s, 206.22–245.45 s (two phrase-aligned skips), from the first frame of the film; ducked under the narration.
+Narration: synthetic voice, Kokoro-82M v1.0 (Apache-2.0), voice af_heart.
+DSLR shutter and AF drive: "Auslösegeräusch SLR Serienaufnahme mit AF Schärfepriorität" by Smial, Wikimedia Commons, CC0 1.0.
+Motion adapted from WiseWong6/wise-motion (Apache-2.0): star-letter journey (the typed instruction turning into light), trend and bar charts.
+Picture: real flights of a DJI Matrice 30T, 2026-11-03. The colour grade and the finishing sharpen are identical for both policies and are for display only; all scores were computed offline on the ungraded recordings.

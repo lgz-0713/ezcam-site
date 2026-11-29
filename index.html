@@ -1,0 +1,868 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="EZCAM: data, benchmark, and policy for embodied photography. EZCAM-Data, 443,811 score-ascending records (347,111 Internet clips, 61,000 game and 35,700 3DGS trajectories); EZCAM-Bench, 49 interactive 3DGS scenes under one camera contract; and EZCAM-Policy, a camera policy that moves, looks again, and finds a better photograph, in reconstructed scenes, in live games and on a real drone.">
+<title>EZCAM: Data, Benchmark, and Policy for Embodied Photography</title>
+<script>document.documentElement.classList.add('js')</script>
+<link rel="icon" href="assets/favicon-aperture.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-aperture-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css?v=75de47596d">
+<script src="config.js?v=8ad844a11d"></script>
+<script src="site.js?v=fae5bf67c1" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a class="nav-brand" href="#top" aria-label="EZCAM, back to top">EZCAM</a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#results">Results</a><a href="#games">In games</a><a href="#real">Real drone</a><a href="#data">EZCAM-Data</a><a href="#bench">EZCAM-Bench</a><a href="#policy">EZCAM-Policy</a>
+    </nav>
+    <button class="nav-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+  </div>
+  <nav class="menu" id="menu" aria-label="Menu" hidden>
+    <a href="#results">Results</a><a href="#games">In games</a><a href="#real">Real drone</a><a href="#data">EZCAM-Data</a><a href="#bench">EZCAM-Bench</a><a href="#policy">EZCAM-Policy</a>
+    <button class="menu-film" type="button" data-film="eye">Watch the film</button>
+  </nav>
+</header>
+
+<main id="main">
+
+<!-- Hero: a recorded reconstruction tour that shrinks into a frame as you scroll -->
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <div class="hero-pin">
+    <div class="hero-media">
+      <img class="hero-poster" src="assets/web/overview/scene-media-hd-v1/b1-heifengdong-defog-strong/poster.jpg" alt="" width="1920" height="1080" fetchpriority="high">
+      <video id="hero-video" muted loop playsinline preload="none" aria-hidden="true" data-src="assets/web/overview/scene-media-hd-v1/b1-heifengdong-defog-strong/preview.mp4" data-start="5.2"></video>
+    </div>
+    <div class="hero-copy hero-paper">
+      <p class="hero-eyebrow">EZCAM · Embodied Photography</p>
+      <h1 id="hero-title" class="hero-title">Move the camera.<br><span class="grad-warm">Find the best view.</span></h1>
+      <p class="hero-authors">Anonymous Authors</p>
+      <p class="hero-affil">Under double-blind review · the author list follows the review</p>
+      <nav class="hero-actions hero-links" aria-label="Project links">
+        <span class="pill pill-ico pill-soon" aria-disabled="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 2.8h6.2l3.8 3.8v10.6H5.5z"/><path d="M11.5 2.8v4h4M8 10.5h5M8 13.5h5"/></svg>Paper<small>soon</small></span><span class="pill pill-ico pill-soon" aria-disabled="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.2 5.5 3.5 10l3.7 4.5M12.8 5.5l3.7 4.5-3.7 4.5"/></svg>BibTeX<small>soon</small></span><a class="pill pill-ico" href="https://huggingface.co/datasets/xkqin/EZCAM" target="_blank" rel="noopener" title="EZCAM dataset on Hugging Face"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.2"/><path d="M7 11.6c.8 1.3 1.8 1.9 3 1.9s2.2-.6 3-1.9"/><path class="fill" d="M7.6 8.4a.9.9 0 1 0 0 .01zM12.4 8.4a.9.9 0 1 0 0 .01z"/></svg>Hugging Face</a>
+      </nav>
+      <div class="brands hero-brands">
+        <span class="brand-team" role="img" aria-label="OpenFly"><span class="brand-word">Open<b>Fly</b></span></span>
+      </div>
+    </div>
+    <p class="hero-caption" aria-hidden="true">Black Wind Cave, reconstructed as 3D Gaussians · dehazed preview</p>
+    <div class="hero-cue" aria-hidden="true"><span></span></div>
+  </div>
+</section>
+
+<!-- Manifesto: words light up as you scroll -->
+<section class="manifesto" id="manifesto" aria-label="Why embodied photography">
+  <div class="manifesto-pin">
+    <p class="manifesto-text wrap">Composition is born in 3D space, not in post-processing. EZCAM unites data, benchmark worlds, and policy to give every camera an autonomous eye.</p>
+  </div>
+</section>
+
+<!-- The film: the task is typed and sent, its letters fly into the aperture as light, the shutter opens the film -->
+<section class="eye eye-top wrap" aria-label="The Autonomous Eye, project film">
+  <button class="eye-stage" id="eye-stage" type="button" data-film="eye" aria-label="Watch The Autonomous Eye, 5:35, narrated">
+    <span class="eye-still"><img src="assets/films/autonomous-eye-v2-card.webp" alt="" width="1600" height="900" loading="lazy" decoding="async"></span>
+    <span class="eye-task" aria-hidden="true">
+      <span class="eye-glass"></span><span class="eye-glow"></span>
+      <span class="eye-task-label">Task</span>
+      <span class="eye-task-text">Find the most beautiful view. Take one photograph.</span>
+      <span class="eye-send"><i></i><svg viewBox="-10 -10 20 20"><path d="M0 6.6V-6.6M-5.8-.9 0-6.6l5.8 5.7"/></svg></span>
+      <span class="eye-caret"></span>
+    </span>
+    <canvas class="eye-glints" aria-hidden="true"></canvas>
+    <span class="eye-ap" aria-hidden="true"><svg viewBox="-50 -50 100 100">
+      <defs><radialGradient id="eye-core"><stop offset="0" stop-color="#fffaf0"/><stop offset=".35" stop-color="#ffd47a" stop-opacity=".8"/><stop offset="1" stop-color="#f2c14e" stop-opacity="0"/></radialGradient><clipPath id="eye-rim"><circle r="44"/></clipPath></defs>
+      <circle class="eye-ap-core" r="22" fill="url(#eye-core)"/>
+      <g clip-path="url(#eye-rim)"><path class="eye-ap-iris" d=""/></g>
+      <circle class="eye-ap-arc" r="47" pathLength="1"/>
+      <path class="eye-ap-play" d="M-8.5-14v28l23-14z"/>
+    </svg></span>
+    <span class="eye-copy">
+      <b class="eye-title">The Autonomous Eye</b>
+      <span class="eye-segs" aria-hidden="true"><i></i><i></i><i></i></span>
+      <small class="eye-meta">5:35 · narrated</small>
+    </span>
+  </button>
+  <div class="games-chapters eye-chapters reveal" role="group" aria-label="Jump into The Autonomous Eye">
+    <span>Jump to</span><button type="button" data-film="eye">Opening</button><button type="button" data-film="eye" data-start="66.9">EZCAM-Data</button><button type="button" data-film="eye" data-start="102.6">Human cross-check</button><button type="button" data-film="eye" data-start="130.1">One whole flight</button><button type="button" data-film="eye" data-start="149.0">EZCAM-Bench</button><button type="button" data-film="eye" data-start="195.7">EZCAM-Policy</button><button type="button" data-film="eye" data-start="215.9">Results</button><button type="button" data-film="eye" data-start="232.0">Blind photo test</button><button type="button" data-film="eye" data-start="243.9">Real games &amp; flights</button><button type="button" data-film="eye" data-start="249.9">Real drone, side by side</button>
+  </div>
+</section>
+
+<!-- ============================== RESULTS ============================== -->
+<section class="chapter" id="results" aria-labelledby="results-title">
+  <div class="wrap chapter-head">
+    <p class="eyebrow g-results reveal">Results</p>
+    <h2 class="h2 reveal" id="results-title">Same start.<br>A better photograph.</h2>
+    <p class="lead reveal">49 scenes, six starts each, 40 moves. <strong>Seven trained models, one protocol.</strong></p>
+  </div>
+
+  <div class="wrap">
+    <div class="headline-result reveal">
+      <p class="hr-num"><span data-count="0.5126" data-decimals="4">0.5126</span></p>
+      <p class="hr-text">mean best-observed score gain across 294 episodes, <span class="dim-text">versus 0.2817 for DualVLN, the strongest trained adapter.</span></p>
+    </div>
+
+    <div class="board-tile tile reveal">
+      <div class="board-top">
+        <div><p class="tile-kicker">Mean best-observed gain</p><h3 class="tile-title" id="board-title">All 49 scenes</h3></div>
+        <div class="seg" role="group" aria-label="Scene split">
+          <button type="button" data-split="all" aria-pressed="true">All 49</button><button type="button" data-split="seen" aria-pressed="false">Seen 10</button><button type="button" data-split="dev" aria-pressed="false">Dev 3</button><button type="button" data-split="unseen" aria-pressed="false">Unseen 36</button>
+        </div>
+      </div>
+      <div class="board" id="board" role="img" aria-label="Model comparison"></div>
+      <p class="tile-text small" id="board-note">294 episodes per model.</p>
+    </div>
+
+    <div class="trio">
+      <div class="trio-item reveal"><b><span data-count="57.8" data-decimals="1">57.8</span>%</b><span>of episodes reach a best-observed gain of at least 0.3</span><div class="tv tv-bar" style="--v:57.8%;--o:30.6%" aria-hidden="true"><i></i><em>DualVLN 30.6%</em></div></div>
+      <div class="trio-item reveal"><b><span data-count="0.3857" data-decimals="4">0.3857</span></b><span>area under the best-gain curve over 40 requests</span><div class="tv tv-bar" style="--v:77.14%;--o:48.76%" aria-hidden="true"><i></i><em>DualVLN 0.2438</em></div></div>
+      <div class="trio-item reveal"><b><span data-count="43">43</span> of 49</b><span>scenes where EZCAM-Policy beats DualVLN; paired difference +0.2309</span><div class="tv tv-dots" id="tv-scenes" aria-hidden="true"></div></div>
+    </div>
+
+    <!-- 11-12d: unseen scenes + budget moved into a fold (user: keep only the headline, the board and the blind test in view) -->
+    <details class="table1 fold reveal">
+      <summary>More numbers: unseen scenes and request budget</summary>
+      <div class="more-body bento">
+      <article class="tile span-3 reveal">
+        <p class="tile-kicker">Unseen scenes</p>
+        <h3 class="tile-title">It carries beyond the training scenes.</h3>
+        <div class="vs">
+          <div class="vs-head"><span></span><strong>EZCAM-Policy</strong><small>StreamVLN</small></div>
+          <div class="vs-row" style="--b:.515"><span>Gain</span><b>0.3985</b><em>0.2054</em></div>
+          <div class="vs-row" style="--b:.5"><span>Success</span><b>47.2%</b><em>23.6%</em></div>
+          <div class="vs-row" style="--b:.591"><span>AUC</span><b>0.3006</b><em>0.1776</em></div>
+        </div>
+        <p class="tile-text small">Versus StreamVLN, the strongest trained baseline on the 36 unseen scenes.</p>
+      </article>
+      <article class="tile span-3 reveal">
+        <p class="tile-kicker">Budget</p>
+        <h3 class="tile-title">Every look adds up.</h3>
+        <div class="budget2" role="img" aria-label="EZCAM-Policy mean best-observed gain: 0.3249 after 10 requests, 0.4126 after 20, 0.5126 after 40">
+          <svg viewBox="0 0 400 200" aria-hidden="true">
+            <defs>
+              <linearGradient id="b2-l" x1="0" x2="1"><stop offset="0" stop-color="#ffc547"/><stop offset=".5" stop-color="#ff8a3d"/><stop offset="1" stop-color="#ff375f"/></linearGradient>
+              <linearGradient id="b2-a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8a3d" stop-opacity=".34"/><stop offset="1" stop-color="#ff8a3d" stop-opacity="0"/></linearGradient>
+            </defs>
+            <line class="b2-axis" x1="30" y1="170" x2="392" y2="170"/>
+            <line class="b2-tick" x1="117.5" y1="170" x2="117.5" y2="88.8"/><line class="b2-tick" x1="205" y1="170" x2="205" y2="66.8"/><line class="b2-tick" x1="380" y1="170" x2="380" y2="41.8"/>
+            <path class="b2-area" d="M30 170C59.2 135.3 88.3 100.3 117.5 88.8C146.7 77.3 175.8 72.1 205 66.8C263.3 56.2 321.7 49 380 41.8L380 170Z" fill="url(#b2-a)"/>
+            <path class="b2-line" pathLength="1" d="M30 170C59.2 135.3 88.3 100.3 117.5 88.8C146.7 77.3 175.8 72.1 205 66.8C263.3 56.2 321.7 49 380 41.8" stroke="url(#b2-l)"/>
+            <g class="b2-pt" style="--d:.62s"><circle cx="117.5" cy="88.8" r="5"/><text x="117.5" y="72">0.3249</text></g>
+            <g class="b2-pt" style="--d:.98s"><circle cx="205" cy="66.8" r="5"/><text x="205" y="50">0.4126</text></g>
+            <g class="b2-pt b2-last" style="--d:1.7s"><circle class="b2-ring" cx="380" cy="41.8" r="5"/><circle cx="380" cy="41.8" r="5.5"/><text x="376" y="24" text-anchor="end">0.5126</text></g>
+            <text class="b2-x" x="30" y="190">0</text><text class="b2-x" x="117.5" y="190">10</text><text class="b2-x" x="205" y="190">20</text><text class="b2-x" x="380" y="190" text-anchor="end">40 requests</text>
+          </svg>
+        </div>
+        <p class="tile-text small">Mean best-observed gain at three request budgets; the curve joins the measured points (Figure S5c).</p>
+      </article>
+      </div>
+    </details>
+
+
+    <details class="table1 reveal">
+      <summary>Full comparison, Table 1</summary>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th rowspan="2" scope="col">Model</th><th colspan="3" scope="colgroup">All 49</th><th scope="col">Seen 10</th><th scope="col">Dev 3</th><th colspan="3" scope="colgroup">Unseen 36</th></tr>
+            <tr><th scope="col">G<sub>best</sub></th><th scope="col">AUC</th><th scope="col">SR<sub>0.3</sub></th><th scope="col">G<sub>best</sub></th><th scope="col">G<sub>best</sub></th><th scope="col">G<sub>best</sub></th><th scope="col">SR<sub>0.3</sub></th><th scope="col">G<sub>best</sub>, held-out</th></tr>
+          </thead>
+          <tbody>
+            <tr class="us"><td>EZCAM-Policy (ours)</td><td>0.5126</td><td>0.3857</td><td>57.8</td><td>0.8480</td><td>0.7638</td><td>0.3985</td><td>47.2</td><td>0.3758</td></tr>
+            <tr><td>DualVLN</td><td>0.2817</td><td>0.2438</td><td>30.6</td><td>0.7919</td><td>0.6483</td><td>0.1094</td><td>13.9</td><td>0.0927</td></tr>
+            <tr><td>StreamVLN</td><td>0.2637</td><td>0.2159</td><td>32.0</td><td>0.4167</td><td>0.4538</td><td>0.2054</td><td>23.6</td><td>0.2193</td></tr>
+            <tr><td>Uni-NaVid</td><td>0.2302</td><td>0.1861</td><td>31.6</td><td>0.4087</td><td>0.4755</td><td>0.1602</td><td>21.3</td><td>0.1614</td></tr>
+            <tr><td>NavGPT-2</td><td>0.2171</td><td>0.1841</td><td>27.6</td><td>0.5416</td><td>0.5425</td><td>0.0999</td><td>12.0</td><td>0.1256</td></tr>
+            <tr><td>NaviLLM</td><td>0.2077</td><td>0.1755</td><td>27.9</td><td>0.3703</td><td>0.5440</td><td>0.1345</td><td>15.7</td><td>0.1537</td></tr>
+            <tr><td>NaVid</td><td>0.2006</td><td>0.1679</td><td>23.5</td><td>0.3373</td><td>0.4895</td><td>0.1386</td><td>13.9</td><td>0.1482</td></tr>
+            <tr><td>Yaw scan</td><td>0.2365</td><td>0.2189</td><td>31.0</td><td>0.3227</td><td>0.3061</td><td>0.2068</td><td>26.4</td><td>0.2245</td></tr>
+            <tr><td>Local random walk</td><td>0.1199</td><td>0.0735</td><td>13.6</td><td>0.2426</td><td>0.0725</td><td>0.0898</td><td>11.1</td><td>0.1430</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tile-text small">Six baselines are EZCAM-trained feature adapters; Yaw scan and Local random walk are motion heuristics that run no model. SR<sub>0.3</sub> in percent. Held-out: the mean of two aesthetic scorers never used to collect the data or train the policy.</p>
+    </details>
+    <!-- 11-13: entry to the static EZCAM-Bench leaderboard (leaderboard/ next to this page; rows are edited by hand in its data.js) -->
+    <div class="lb-entry reveal">
+      <a class="lb-entry-btn" href="leaderboard/"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3h10v2h2.5v2.5A3.5 3.5 0 0 1 14.4 11 5 5 0 0 1 11 13.4V15h2.5v2h-7v-2H9v-1.6A5 5 0 0 1 5.6 11 3.5 3.5 0 0 1 2.5 7.5V5H5zm0 4H4.5v.5A1.5 1.5 0 0 0 5 8.6zm10 1.6a1.5 1.5 0 0 0 .5-1.1V7H15z"/></svg>EZCAM-Bench Leaderboard</a>
+      <span>Seven models on 3 seen + 6 unseen environments. Submit yours for evaluation.</span>
+    </div>
+    <!-- 11-10: blind photo test, 106 people (site.js #pref) -->
+    <div class="pref" id="pref">
+      <div class="pref-head reveal">
+        <p class="tile-kicker">Blind test · the photographs</p>
+        <h3 class="pref-h">People pick EZCAM-Policy's photograph.</h3>
+        <p class="pref-sub">Two photographs from the same start, one by EZCAM-Policy and one by another model, side by side in random order. <strong>106 people, 1,590 choices.</strong></p>
+      </div>
+      <div class="pref-stage reveal">
+        <div class="pref-arena">
+          <div class="pref-pair">
+            <figure class="pref-ph"><img alt="" width="640" height="544" decoding="async"><span class="pref-count"><b>0</b><small>votes</small></span><figcaption><span class="pref-tag">A</span><b></b></figcaption></figure>
+            <figure class="pref-ph"><img alt="" width="640" height="544" decoding="async"><span class="pref-count"><b>0</b><small>votes</small></span><figcaption><span class="pref-tag">B</span><b></b></figcaption></figure>
+          </div>
+          <div class="pref-jury" aria-hidden="true"></div>
+          <canvas class="pref-fx" aria-hidden="true"></canvas>
+        </div>
+        <p class="pref-note" aria-live="polite"><span class="pref-scene"></span><span class="pref-votes"></span></p>
+        <div class="pref-strip" role="group" aria-label="14 of the 15 photo pairs"></div>
+      </div>
+      <div class="pref-board">
+        <div class="pref-score reveal">
+          <p class="pref-big"><span class="pref-pct">93.8</span>%</p>
+          <p class="pref-cap"><b class="pref-n">1,491</b> of 1,590 choices went to EZCAM-Policy.</p>
+          <ul class="pref-chips">
+            <li><b>105</b> of 106 people picked it on most pairs</li>
+            <li><b>63</b> picked it all 15 times</li>
+          </ul>
+        </div>
+        <figure class="pref-wall reveal">
+          <canvas class="pref-dots" role="img" aria-label="All 1,590 choices, one row per pair and one column per person; 1,491 went to EZCAM-Policy."></canvas>
+          <figcaption>One dot per choice: a row for each pair, a column for each person. <span class="pref-key"><i class="k-ez"></i>EZCAM-Policy <i class="k-ot"></i>the other model</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== IN REAL GAMES ============================== -->
+<section class="chapter games" id="games" aria-labelledby="games-title">
+  <div class="wrap chapter-head center">
+    <p class="eyebrow g-demo reveal">EZCAM-Policy in real games</p>
+    <h2 class="h2 reveal" id="games-title">A dull start.<br><span class="grad-warm">A wallpaper finish.</span></h2>
+    <p class="lead reveal center-lead">Closed-loop in three commercial games. <strong>From a dull start to the view the policy finds.</strong></p>
+  </div>
+
+  <div class="wrap">
+    <button class="games-film reveal" type="button" data-film="games">
+      <img src="assets/games/scastle-after.webp" alt="" width="1600" height="900" loading="lazy" decoding="async">
+      <span class="film-play" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M7 5v10l8-5z"/></svg></span>
+      <span class="games-film-copy"><em>Game-demo film · 2:50 · 2560 × 1440, 60 fps</em><b>In Flight</b><small>Kingdom Come: Deliverance II · Black Myth: Wukong · RE9</small></span>
+    </button>
+    <div class="games-chapters reveal" role="group" aria-label="Jump into the film">
+      <span>Jump to</span><button type="button" data-film="games">Kingdom Come: Deliverance II</button><button type="button" data-film="games" data-start="128.83">Black Myth: Wukong</button><button type="button" data-film="games" data-start="144.85">RE9</button>
+    </div>
+
+    <div class="games-facts">
+      <div class="reveal"><b><span data-count="3">3</span></b><span>commercial games</span></div>
+      <div class="reveal"><b><span data-count="16">16</span></b><span>closed-loop episodes</span></div>
+      <div class="reveal"><b>+0.80<small> to </small>+2.62</b><span>score gain in every episode, mean +1.35</span></div>
+    </div>
+
+    <div class="games-explorer" id="games-explorer">
+      <div class="matched-head reveal">
+        <h3 class="h3">Start, then landing.<br><span class="dim-text">Drag to compare.</span></h3>
+        <div class="seg" role="group" aria-label="Game" id="game-tabs">
+          <button type="button" data-game="kcd2" aria-pressed="true">Kingdom Come: Deliverance II</button><button type="button" data-game="wukong" aria-pressed="false">Black Myth: Wukong</button><button type="button" data-game="re9" aria-pressed="false">RE9</button><button type="button" data-game="bench" aria-pressed="false">Seven models</button>
+        </div>
+      </div>
+      <div class="games-body reveal">
+        <div class="games-stage">
+          <div class="slider slider-game" id="game-cmp" data-slider style="--x:35%; aspect-ratio: 16 / 9">
+            <img class="slider-base" id="game-after" src="assets/games/scastle-after.webp" alt="Landing view, Castle on the lake, Kingdom Come: Deliverance II" width="1600" height="900" loading="lazy" decoding="async">
+            <img class="slider-top" id="game-before" src="assets/games/scastle-before.webp" alt="Starting view, Castle on the lake, Kingdom Come: Deliverance II" width="1600" height="900" loading="lazy" decoding="async">
+            <span class="slider-label l" id="game-left">Start · 5.22</span><span class="slider-label r" id="game-right">Landing · 6.39 (+1.17)</span>
+            <span class="slider-handle" aria-hidden="true"></span>
+            <input class="slider-range" type="range" min="0" max="100" value="35" aria-label="Compare the starting view with the landing view">
+          </div>
+          <div class="games-info"><p class="games-name" id="game-name">Castle on the lake</p><p class="games-meta" id="game-meta">From the In Flight film</p></div>
+        </div>
+        <div class="seg games-scenes" role="group" aria-label="EZCAM-Bench start" id="game-scenes" hidden>
+          <button type="button" data-bench="lakeside" aria-pressed="true">Lakeside</button><button type="button" data-bench="office" aria-pressed="false">Office</button>
+        </div>
+        <div class="gchips" id="game-chips" role="group" aria-label="Choose a path"></div>
+      </div>
+      <p class="caption reveal" id="game-caption">Start and landing frames of each path. Scores come from an offline scorer run afterwards; no policy sees them while flying. Kingdom Come: Deliverance II © Warhorse Studios; Black Myth: Wukong © Game Science; RE9 © CAPCOM.</p>
+      <p class="caption" id="bench-caption" hidden>Each model's best frame among 41 observations from the same start, with its score and gain. Scores come from an offline scorer run afterwards; no model sees them. <button class="inline-btn" type="button" data-figure="comparison">See Figure 5</button></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== REAL DRONE ============================== -->
+<section class="chapter real" id="real" aria-labelledby="real-title">
+  <div class="wrap chapter-head center">
+    <p class="eyebrow g-demo reveal">EZCAM-Policy on a real drone</p>
+    <span class="rf-horizon reveal" aria-hidden="true"></span>
+    <h2 class="h2 reveal" id="real-title">Same drone. Same instruction.<br><span class="grad-warm">Only one finds the view.</span></h2>
+    <p class="lead reveal center-lead"><strong>EZCAM-Policy beside a random policy on one DJI Matrice 30T.</strong></p>
+  </div>
+
+  <div class="wrap">
+    <!-- 11-12d: the big Real Flight film card is gone; the side by side is the way into the film (click it, or the pill / chips below) -->
+    <div class="rf-duel rf-duel-entry reveal" id="rf-duel" data-film="real" title="Watch Real Flight">
+      <span class="rf-watch" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M7 5v10l8-5z"/></svg>Watch the film</span>
+      <figure class="rf-side rf-rnd">
+        <video muted playsinline preload="none" aria-hidden="true" poster="assets/web/films/ezcam-real-flight-v2/real-duel-random-960-start.jpg?v=v2d" data-end="assets/web/films/ezcam-real-flight-v2/real-duel-random-960-end.jpg?v=v2d" data-src="assets/web/films/ezcam-real-flight-v2/real-duel-random-960.mp4?v=v2d"></video>
+        <figcaption><span>Random policy</span><b class="rf-val">−1.08</b></figcaption>
+      </figure>
+      <figure class="rf-side rf-ours">
+        <video muted playsinline preload="none" aria-hidden="true" poster="assets/web/films/ezcam-real-flight-v2/real-duel-ours-960-start.jpg?v=v2d" data-end="assets/web/films/ezcam-real-flight-v2/real-duel-ours-960-end.jpg?v=v2d" data-src="assets/web/films/ezcam-real-flight-v2/real-duel-ours-960.mp4?v=v2d"></video>
+        <em class="rf-photo">Photograph</em>
+        <figcaption><span>EZCAM-Policy</span><b class="rf-val">+1.02</b></figcaption>
+      </figure>
+      <svg class="rf-chart" aria-hidden="true"><line/><path class="rf-c-rnd"/><path class="rf-c-ours"/><circle class="rf-h-rnd" r="3.6"/><circle class="rf-h-ours" r="4.2"/></svg>
+    </div>
+    <div class="rf-final reveal" role="group" aria-label="Final photograph scores">
+      <span class="rf-final-k">Final photograph</span>
+      <span class="rf-final-v ours"><b>+1.02</b>EZCAM-Policy</span>
+      <span class="rf-final-v rnd"><b>−1.08</b>Random policy</span>
+      <span class="rf-final-note">The numbers on the videos are scored frame by frame afterwards, offline; neither policy sees them.</span>
+    </div>
+    <p class="caption reveal">Curves: each flight's aesthetic score against its first frame. Across 33 controlled flights, the best gain in the first minute averages +0.73 for EZCAM-Policy against +0.22 for the random policy.</p>
+    <div class="games-chapters rf-chapters reveal" role="group" aria-label="Watch Real Flight">
+      <button class="chip-play" type="button" data-film="real"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5v10l8-5z"/></svg>Real Flight · 2:31 · narrated</button><span>Jump to</span><button type="button" data-film="real" data-start="11.3">Random policy</button><button type="button" data-film="real" data-start="20.5">EZCAM-Policy</button><button type="button" data-film="real" data-start="48.1">Side by side</button><button type="button" data-film="real" data-start="107.9">The last photograph</button>
+    </div>
+  </div>
+</section>
+
+<!-- The three pieces, Figure 1 (a)(b)(c) -->
+<section class="pillars wrap" aria-labelledby="pillars-title">
+  <h2 class="pillars-title reveal" id="pillars-title">Teaching a camera to move takes three things.<br><span class="dim-text">EZCAM builds all of them.</span></h2>
+  <div class="pillars-grid">
+    <div class="pillars-flow" aria-hidden="true"><i></i></div>
+    <div class="pillar reveal">
+      <p class="pillar-label g-data">EZCAM-Data</p><svg class="pg pg-data" viewBox="0 0 112 56" aria-hidden="true"><defs><linearGradient id="pg-gd" x1="0" x2="1"><stop offset="0" stop-color="#ffd60a"/><stop offset="1" stop-color="#ff9f0a"/></linearGradient></defs><path class="pg-draw" pathLength="1" style="--d:0s" d="M4 52C30 48 44 22 106 8"/><path class="pg-draw" pathLength="1" style="--d:.12s" d="M4 44C28 40 60 36 106 20"/><path class="pg-draw" pathLength="1" style="--d:.24s" d="M4 36C36 38 62 16 106 30"/><path class="pg-draw" pathLength="1" style="--d:.36s" d="M4 54C46 50 70 40 106 42"/><path class="pg-draw" pathLength="1" style="--d:.48s" d="M4 26C34 22 62 6 106 4"/><circle class="pg-dot" r="2.4" cx="106" cy="8" style="--d:0s"/><circle class="pg-dot" r="2.4" cx="106" cy="20" style="--d:0.12s"/><circle class="pg-dot" r="2.4" cx="106" cy="30" style="--d:0.24s"/><circle class="pg-dot" r="2.4" cx="106" cy="42" style="--d:0.36s"/><circle class="pg-dot" r="2.4" cx="106" cy="4" style="--d:0.48s"/></svg>
+      <p class="pillar-num"><span data-count="96700">96,700</span></p>
+      <p class="pillar-text">video–pose trajectories from games and 3DGS, plus 347,111 Internet clips: 443,811 records in all.</p>
+      <a class="more" href="#data">Learn more</a>
+    </div>
+    <div class="pillar reveal">
+      <p class="pillar-label g-infra">EZCAM-Bench</p><svg class="pg pg-bench" viewBox="0 0 56 56" aria-hidden="true"><circle r="2.2" cx="4" cy="4" style="--d:0.00s"/><circle r="2.2" cx="12" cy="4" style="--d:0.05s"/><circle r="2.2" cx="20" cy="4" style="--d:0.10s"/><circle r="2.2" cx="28" cy="4" style="--d:0.15s"/><circle r="2.2" cx="36" cy="4" style="--d:0.20s"/><circle r="2.2" cx="44" cy="4" style="--d:0.25s"/><circle r="2.2" cx="52" cy="4" style="--d:0.30s"/><circle r="2.2" cx="4" cy="12" style="--d:0.05s"/><circle r="2.2" cx="12" cy="12" style="--d:0.10s"/><circle r="2.2" cx="20" cy="12" style="--d:0.15s"/><circle r="2.2" cx="28" cy="12" style="--d:0.20s"/><circle r="2.2" cx="36" cy="12" style="--d:0.25s"/><circle r="2.2" cx="44" cy="12" style="--d:0.30s"/><circle r="2.2" cx="52" cy="12" style="--d:0.35s"/><circle r="2.2" cx="4" cy="20" style="--d:0.10s"/><circle r="2.2" cx="12" cy="20" style="--d:0.15s"/><circle r="2.2" cx="20" cy="20" style="--d:0.20s"/><circle r="2.2" cx="28" cy="20" style="--d:0.25s"/><circle r="2.2" cx="36" cy="20" style="--d:0.30s"/><circle r="2.2" cx="44" cy="20" style="--d:0.35s"/><circle r="2.2" cx="52" cy="20" style="--d:0.40s"/><circle r="2.2" cx="4" cy="28" style="--d:0.15s"/><circle r="2.2" cx="12" cy="28" style="--d:0.20s"/><circle r="2.2" cx="20" cy="28" style="--d:0.25s"/><circle r="2.2" cx="28" cy="28" style="--d:0.30s"/><circle r="2.2" cx="36" cy="28" style="--d:0.35s"/><circle r="2.2" cx="44" cy="28" style="--d:0.40s"/><circle r="2.2" cx="52" cy="28" style="--d:0.45s"/><circle r="2.2" cx="4" cy="36" style="--d:0.20s"/><circle r="2.2" cx="12" cy="36" style="--d:0.25s"/><circle r="2.2" cx="20" cy="36" style="--d:0.30s"/><circle r="2.2" cx="28" cy="36" style="--d:0.35s"/><circle r="2.2" cx="36" cy="36" style="--d:0.40s"/><circle r="2.2" cx="44" cy="36" style="--d:0.45s"/><circle r="2.2" cx="52" cy="36" style="--d:0.50s"/><circle r="2.2" cx="4" cy="44" style="--d:0.25s"/><circle r="2.2" cx="12" cy="44" style="--d:0.30s"/><circle r="2.2" cx="20" cy="44" style="--d:0.35s"/><circle r="2.2" cx="28" cy="44" style="--d:0.40s"/><circle r="2.2" cx="36" cy="44" style="--d:0.45s"/><circle r="2.2" cx="44" cy="44" style="--d:0.50s"/><circle r="2.2" cx="52" cy="44" style="--d:0.55s"/><circle r="2.2" cx="4" cy="52" style="--d:0.30s"/><circle r="2.2" cx="12" cy="52" style="--d:0.35s"/><circle r="2.2" cx="20" cy="52" style="--d:0.40s"/><circle r="2.2" cx="28" cy="52" style="--d:0.45s"/><circle r="2.2" cx="36" cy="52" style="--d:0.50s"/><circle r="2.2" cx="44" cy="52" style="--d:0.55s"/><circle r="2.2" cx="52" cy="52" style="--d:0.60s"/></svg>
+      <p class="pillar-num"><span data-count="49">49</span></p>
+      <p class="pillar-text">scene assets behind one camera contract, every move checked.</p>
+      <a class="more" href="#bench">Learn more</a>
+    </div>
+    <div class="pillar reveal">
+      <p class="pillar-label g-model">EZCAM-Policy</p><svg class="pg pg-plan" id="pg-plan" viewBox="0 0 112 56" aria-hidden="true"></svg>
+      <p class="pillar-num"><span data-count="32">32</span></p>
+      <p class="pillar-text">steps planned at every look. It takes one, then looks again.</p>
+      <a class="more" href="#policy">Learn more</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== DATA ============================== -->
+<section class="chapter" id="data" aria-labelledby="data-title">
+  <div class="wrap chapter-head">
+    <p class="eyebrow g-data reveal">EZCAM-Data</p>
+    <h2 class="h2 reveal" id="data-title">96,700 routes<br>toward a better view.</h2>
+    <p class="lead reveal">Every trajectory pairs video with camera poses. <strong>A route search climbs toward each region's highest-scoring view</strong>, in games and in 3DGS reconstructions.</p>
+  </div>
+
+  <div class="wrap">
+    <figure class="dz-card tile reveal" data-tree>
+      <div class="lens-head">
+        <div><h3 class="lens-title">Where every route comes from</h3><p class="lens-sub"><b>96,700</b> recorded routes in 14 collections, plus <b>347,111</b> Internet clips.</p></div>
+        <a class="pill pill-ico pill-sm" href="https://huggingface.co/datasets/xkqin/EZCAM" target="_blank" rel="noopener" title="EZCAM dataset on Hugging Face"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.2"/><path d="M7 11.6c.8 1.3 1.8 1.9 3 1.9s2.2-.6 3-1.9"/><path class="fill" d="M7.6 8.4a.9.9 0 1 0 0 .01zM12.4 8.4a.9.9 0 1 0 0 .01z"/></svg>Hugging Face</a>
+      </div>
+      <div class="dz-body">
+        <svg class="dz-beam" aria-hidden="true"></svg>
+        <div class="dz-ring"></div>
+        <div class="dz-legend" role="group" aria-label="Data sources"></div>
+        <div class="dz-detail" aria-live="polite"></div>
+      </div>
+    </figure>
+    <p class="lens-hint">Point at a part to lift it out; click to open it.</p>
+  </div>
+  <div class="wrap">
+
+    <!-- 11-12d: the three Sample / Search / Replay step tiles were removed (user: they say what the film card says) -->
+    <!-- 11-12c: Behind the Trajectories (Remotion edition) film card. site.js `.btt-film`: the wall assembles tile by tile, then one route climbs to the end frame -->
+    <div class="btt" id="btt">
+      <div class="btt-head reveal">
+        <p class="tile-kicker">How the data is made</p>
+        <h3 class="scan-h">Watch the routes being made.</h3>
+      </div>
+      <button class="games-film btt-film reveal" type="button" data-film="pipeline" aria-label="Watch Behind the Trajectories, 1:21, narrated">
+        <img src="assets/web/films/behind-the-trajectories-remotion-v1/card-16x9.jpg?v=v1b" alt="" width="1600" height="900" loading="lazy" decoding="async">
+        <canvas class="btt-tiles" aria-hidden="true"></canvas>
+        <svg class="btt-route" viewBox="0 0 1600 900" preserveAspectRatio="none" aria-hidden="true"></svg>
+        <span class="film-play" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M7 5v10l8-5z"/></svg></span>
+        <span class="games-film-copy"><em>Data film · 1:21 · narrated</em><b>Behind the Trajectories</b><small>Sample · Score · Search · Replay</small></span>
+      </button>
+      <div class="games-chapters reveal" role="group" aria-label="Jump into Behind the Trajectories">
+        <span>Jump to</span><button type="button" data-film="pipeline" data-start="8.3">Sample</button><button type="button" data-film="pipeline" data-start="16.8">Score</button><button type="button" data-film="pipeline" data-start="22.9">Search</button><button type="button" data-film="pipeline" data-start="35.8">Replay</button><button type="button" data-film="pipeline" data-start="48.1">96,700 routes</button><button type="button" data-film="pipeline" data-start="54.2">Every frame, scored</button><button type="button" data-film="pipeline" data-start="68.9">Blind test</button>
+      </div>
+      <p class="caption reveal">Each tile is the last frame of one recorded route. The gold line is one route climbing to its end frame.</p>
+    </div>
+
+
+
+    <!-- 11-08z2: complete-corpus audit, every frame of one route through three scorers (site.js #scan) -->
+    <div class="scan" id="scan">
+      <div class="scan-head reveal">
+        <div class="scan-title">
+          <p class="tile-kicker">Complete-corpus audit</p>
+          <h3 class="scan-h">Every frame, scored.</h3>
+        </div>
+        <div class="scan-counter"><b class="scan-count">44,264,749</b><span>frames scored</span></div>
+      </div>
+      <div class="scan-stage" aria-hidden="true">
+        <canvas class="scan-reel"></canvas>
+        <div class="scan-judges">
+          <svg class="scan-wires"></svg>
+          <div class="scan-row">
+            <div class="scan-judge"><span>LAION Aesthetics V1</span><b>–</b></div>
+            <div class="scan-judge"><span>Aesthetic Predictor V2.5</span><b>–</b></div>
+            <div class="scan-judge"><span>ArtiMuse</span><b>–</b></div>
+          </div>
+          <div class="scan-mean"><b>–</b><span>mean of three</span></div>
+        </div>
+        <canvas class="scan-chart"></canvas>
+      </div>
+      <p class="scan-line">Every 3DGS route and 99.74% of game routes end on a better view than they start.</p>
+      <div class="scan-foot">
+        <p class="scan-cap">One route, all 450 frames; <i class="jm"></i>the line is the mean of three scorers. Behind it, 480 random routes aligned at their first frame. Scores come from the offline audit.</p>
+        <button class="scan-replay" type="button">Replay</button>
+      </div>
+      <!-- 11-12d: the score study (was the #study block with its wall of 1,609 choices) is now this one line -->
+      <p class="scan-study reveal" id="study"><b>88.07%</b><span>of people's blinded choices side with the score: 1,417 of 1,609, from 37 participants on 60 pairs.</span></p>
+    </div>
+
+
+  </div>
+</section>
+
+<!-- ============================== EZCAM-BENCH ============================== -->
+<section class="chapter" id="bench" aria-labelledby="bench-title">
+  <div class="wrap chapter-head">
+    <p class="eyebrow g-infra reveal">EZCAM-Bench</p>
+    <h2 class="h2 reveal" id="bench-title">49 worlds.<br>One camera contract.</h2>
+    <p class="lead reveal">Games, interiors, objects and aerial surveys share one interface. <strong>Every policy sees, moves and is measured the same way.</strong></p>
+  </div>
+
+  <div class="rail-wrap reveal">
+    <div class="rail" id="worlds-rail" tabindex="0" aria-label="Reconstructed worlds, scroll horizontally">
+      <div class="world" data-video="assets/web/overview/scene-media-hd-v1/b1-heifengdong-defog-strong/preview.mp4" data-start="5.0"><img src="assets/web/overview/scene-media-hd-v1/b1-heifengdong-defog-strong/poster.jpg" alt="" loading="lazy" decoding="async" width="1920" height="1080"><span class="world-meta"><span class="world-kind">Black Myth: Wukong · dehazed preview</span><span class="world-name">Black Wind Cave</span></span></div>
+      <div class="world" data-video="assets/web/overview/scene-media-hd-v1/b1-xiaoxitian-zhaojinghu/preview.mp4" data-start="5.0"><img src="assets/web/overview/scene-media-hd-v1/b1-xiaoxitian-zhaojinghu/poster.jpg" alt="" loading="lazy" decoding="async" width="1920" height="1080"><span class="world-meta"><span class="world-kind">Black Myth: Wukong</span><span class="world-name">Mirrormere</span></span></div>
+      <div class="world" data-video="assets/web/overview/scene-media-hd-v1/b1-huangfengling-sihaliguo/preview.mp4" data-start="5.0"><img src="assets/web/overview/scene-media-hd-v1/b1-huangfengling-sihaliguo/poster.jpg" alt="" loading="lazy" decoding="async" width="1920" height="1080"><span class="world-meta"><span class="world-kind">Black Myth: Wukong</span><span class="world-name">Yellow Wind Ridge</span></span></div>
+      <div class="world" data-video="assets/web/overview/scene-media-hd-v1/b1-pansidong/preview.mp4" data-start="5.0"><img src="assets/web/overview/scene-media-hd-v1/b1-pansidong/poster.jpg" alt="" loading="lazy" decoding="async" width="1920" height="1080"><span class="world-meta"><span class="world-kind">Black Myth: Wukong</span><span class="world-name">Temple of Yellow Flowers</span></span></div>
+      <div class="world" data-video="assets/web/overview/scene-media-hd-v1/b1-ziyunshan/preview.mp4" data-start="5.0"><img src="assets/web/overview/scene-media-hd-v1/b1-ziyunshan/poster.jpg" alt="" loading="lazy" decoding="async" width="1920" height="1080"><span class="world-meta"><span class="world-kind">Black Myth: Wukong</span><span class="world-name">Ziyun Mountain</span></span></div>
+      <div class="world" data-video="assets/web/overview/scene-media-hd-v1/scene-shibo/preview.mp4" data-start="5.0"><img src="assets/web/overview/scene-media-hd-v1/scene-shibo/poster.jpg" alt="" loading="lazy" decoding="async" width="1920" height="1080"><span class="world-meta"><span class="world-kind">Captured · aerial survey</span><span class="world-name">Expo Park</span></span></div>
+      <div class="world" data-video="assets/web/overview/scene-media-hd-v1/scene1/preview.mp4" data-start="5.8"><img src="assets/web/overview/scene-media-hd-v1/scene1/poster.jpg" alt="" loading="lazy" decoding="async" width="1920" height="1080"><span class="world-meta"><span class="world-kind">RE9</span><span class="world-name">Main Street</span></span></div>
+      <div class="world" data-video="assets/web/overview/scene-media-hd-v1/re9-scene13/preview.mp4" data-start="5.0"><img src="assets/web/overview/scene-media-hd-v1/re9-scene13/poster.jpg" alt="" loading="lazy" decoding="async" width="1920" height="1080"><span class="world-meta"><span class="world-kind">RE9</span><span class="world-name">Elevated district</span></span></div>
+      <div class="world" data-video="assets/web/overview/scene-media-hd-v1/b1-xiaoxitian-kuhaibeian/preview.mp4" data-start="5.0"><img src="assets/web/overview/scene-media-hd-v1/b1-xiaoxitian-kuhaibeian/poster.jpg" alt="" loading="lazy" decoding="async" width="1920" height="1080"><span class="world-meta"><span class="world-kind">Black Myth: Wukong</span><span class="world-name">North Shore of the Bitter Lake</span></span></div>
+      <div class="world" data-video="assets/web/overview/scene-media-hd-v1/re9-scene12/preview.mp4" data-start="5.0"><img src="assets/web/overview/scene-media-hd-v1/re9-scene12/poster.jpg" alt="" loading="lazy" decoding="async" width="1920" height="1080"><span class="world-meta"><span class="world-kind">RE9</span><span class="world-name">Restaurant side street</span></span></div>
+    </div>
+    <div class="rail-foot wrap">
+      <p class="rail-note">Hover to play a camera tour.</p>
+      <div class="rail-buttons"><button class="round-btn" id="rail-prev" aria-label="Previous worlds"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg></button><button class="round-btn" id="rail-next" aria-label="Next worlds"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg></button></div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <!-- 11-15a: "The 49 scene assets" block (thumbnail wall + type legend) removed (user: 「49个场景长啥样不要写出来了」) -->
+
+
+    <div class="bento">
+      <article class="tile tile-camera span-3 reveal">
+        <p class="tile-kicker">Observation</p>
+        <h3 class="tile-title">It sees like a calibrated camera.</h3>
+        <figure class="frame-spec">
+          <div class="frame-spec-img"><img src="assets/fig9/lakeside-policy.webp" alt="A 640 by 544 evaluation observation, outdoor lakeside scene" width="640" height="544" loading="lazy" decoding="async"><span class="dim dim-x">640</span><span class="dim dim-y">544</span></div>
+        </figure>
+        <ul class="specs">
+          <li><b>90°</b><span>horizontal field of view</span></li>
+          <li><b>8-bit</b><span>sRGB, EWA rendering</span></li>
+          <li><b>K, pose</b><span>and renderer identity with every frame</span></li>
+        </ul>
+      </article>
+
+      <article class="tile tile-path span-3 reveal">
+        <p class="tile-kicker">Execution</p>
+        <h3 class="tile-title">It checks the whole move, not just the landing.</h3>
+        <div class="pathcheck" id="pathcheck">
+          <svg viewBox="0 0 360 210" role="img" aria-label="Illustration: a short move inside the allowed cells is accepted; a longer move whose endpoint is valid but whose path crosses blocked cells is rejected and the pose is preserved.">
+            <defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0v6" stroke="#ff453a" stroke-opacity=".55" stroke-width="2"/></pattern></defs>
+            <g class="cells"></g>
+            <rect class="blocked" x="180" y="60" width="60" height="80" rx="3" fill="url(#hatch)"/>
+            <line class="mv mv-a" x1="60" y1="150" x2="140" y2="150"/>
+            <line class="mv mv-b" x1="140" y1="150" x2="300" y2="60"/>
+            <circle class="ghost" cx="300" cy="60" r="9"/>
+            <g class="xmark"><path d="M200 107l12 12M212 107l-12 12"/></g>
+            <g class="cam"><circle r="9"/><path d="M0 0l14 0"/></g>
+            <text class="tag tag-a" x="100" y="176">accepted</text>
+            <text class="tag tag-b" x="226" y="176">rejected · pose kept</text>
+          </svg>
+        </div>
+        <p class="tile-text">A move runs only if its whole path stays clear; otherwise the camera stays put. It caught <b>108 of 192</b> long moves with valid endpoints.</p>
+      </article>
+    </div>
+
+    <!-- 11-12d: the reconstruction tile moved into the fold; Observation and Execution stay in view -->
+    <details class="table1 fold reveal">
+      <summary>More on the bench: reconstruction, accounting, reproducibility, speed</summary>
+      <div class="more-body bento">
+      <article class="tile tile-recon span-6 reveal">
+        <div class="recon-copy">
+          <p class="tile-kicker">Reconstruction</p>
+          <h3 class="tile-title">Captured, then rebuilt.</h3>
+          <p class="tile-text">Drag to compare: captured image left, reconstruction right.</p>
+          <p class="recon-stat"><span data-count="27.48" data-decimals="2">27.48</span><small> dB</small></p>
+          <p class="tile-text small">mean PSNR over 128 KCD2 views; 28.33 dB for this one.</p>
+        </div>
+        <div class="slider" data-slider style="--x:50%">
+          <img class="slider-base" src="assets/fig5/kcd2-reconstruction.webp" alt="KCD2 reconstruction rendered from the captured camera" width="1280" height="720" loading="lazy" decoding="async">
+          <img class="slider-top" src="assets/fig5/kcd2-captured.webp" alt="KCD2 captured development image" width="1280" height="720" loading="lazy" decoding="async">
+          <span class="slider-label l">Captured</span><span class="slider-label r">Reconstructed</span>
+          <span class="slider-handle" aria-hidden="true"></span>
+          <input class="slider-range" type="range" min="0" max="100" value="50" aria-label="Compare captured and reconstructed view">
+        </div>
+      </article>
+
+      <article class="tile tile-big span-2 reveal">
+        <p class="tile-kicker">Accounting</p>
+        <p class="big-stat"><span data-count="41">41</span></p>
+        <p class="tile-text">observations per episode, every one charged, rejected moves included.</p>
+      </article>
+
+      <article class="tile tile-big span-2 reveal">
+        <p class="tile-kicker">Reproducibility</p>
+        <p class="big-stat"><span data-count="576">576</span><span class="slash">/</span>576</p>
+        <p class="tile-text">re-rendered images reproduced; every pose matched an independent recomputation.</p>
+      </article>
+
+      <article class="tile tile-big span-2 reveal">
+        <p class="tile-kicker">Speed</p>
+        <p class="big-stat"><span data-count="143">143</span><small> ms</small></p>
+        <div class="latency" aria-label="Median render calls: Wukong 143 ms, KCD2 140 ms, real-world scan 198 ms">
+          <div><span>Wukong</span><i style="--v:143"></i><b>143 ms</b></div>
+          <div><span>KCD2</span><i style="--v:140"></i><b>140 ms</b></div>
+          <div><span>Real-world scan</span><i style="--v:198"></i><b>198 ms</b></div>
+        </div>
+        <p class="tile-text small">Median render call, transport included.</p>
+      </article>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- ============================== EZCAM-POLICY ============================== -->
+<section class="chapter model" id="policy" aria-labelledby="policy-title">
+  <div class="wrap chapter-head center">
+    <h2 class="wordmark reveal" id="policy-title">EZCAM-Policy</h2>
+    <p class="lead reveal center-lead">It reads its last four frames and moves, <strong>plans 32 steps ahead, takes one, and looks again.</strong></p>
+  </div>
+
+  <div class="wrap">
+    <div class="archx reveal" id="archx">
+      <div class="archx-head">
+        <p class="tile-kicker">Architecture</p>
+        <h3 class="tile-title">Inside one decision.</h3>
+      </div>
+      <div class="archx-scroll">
+        <svg class="archx-svg" viewBox="0 0 1224 704" role="img" aria-label="EZCAM-Policy architecture. Inference: four 640 by 544 frames pass through OpenCLIP ViT-L/14, whose last 16 blocks are trained, giving a CLS token and a 4 by 4 grid per frame, 68 tokens. W cls and W grid project them to width 1,024 for an 18-layer DiT with 16 heads, which also reads the four executed actions, current-frame score features and the noisy chunk z tau. Eight decoding steps give a 32 by 10 action chunk; only its first increment is decoded with per-channel quantiles, checked against the allowed cells and executed, and the new view joins the history for the next request. Training: motion windows from Internet, game and 3DGS data; noise is mixed into the 32-step target; the DiT predicts the velocity epsilon minus z zero; the loss is masked to valid channels and steps.">
+          <defs>
+            <marker id="axh" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#8e8e96"/></marker>
+            <marker id="axh2" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#8e8e96"/></marker>
+            <linearGradient id="axdit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f1c29"/><stop offset="1" stop-color="#161618"/></linearGradient>
+            <linearGradient id="axbar" x1="0" x2="1"><stop offset="0" stop-color="#a99cf0"/><stop offset="1" stop-color="#e3a9cf"/></linearGradient>
+            <clipPath id="axs0"><rect x="30" y="84" width="82" height="70" rx="4"/></clipPath>
+            <clipPath id="axs1"><rect x="118" y="84" width="82" height="70" rx="4"/></clipPath>
+            <clipPath id="axs2"><rect x="30" y="160" width="82" height="70" rx="4"/></clipPath>
+            <clipPath id="axs3"><rect x="118" y="160" width="82" height="70" rx="4"/></clipPath>
+            <clipPath id="axs4"><rect x="1022" y="296" width="128" height="109" rx="5"/></clipPath>
+            <clipPath id="axca"><rect x="28" y="289" width="62" height="50"/></clipPath>
+            <clipPath id="axcc"><rect x="759" y="105" width="180" height="57"/></clipPath>
+          </defs>
+          <g transform="translate(24 28)">
+          <text class="ax-row" x="16" y="-4">Inference</text>
+
+          <!-- inputs -->
+          <rect class="ax-box" x="16" y="44" width="200" height="196" rx="16"/>
+          <text class="ax-t" x="30" y="70">Frames</text>
+          <text class="ax-tag" x="200" y="70" text-anchor="end">640 × 544</text>
+          <g id="ax-s0" clip-path="url(#axs0)"><image class="ax-img shown" href="assets/arch/seq-00.webp" x="30" y="84" width="82" height="70" preserveAspectRatio="xMidYMid slice"/><image class="ax-img" x="30" y="84" width="82" height="70" preserveAspectRatio="xMidYMid slice"/></g>
+          <g id="ax-s1" clip-path="url(#axs1)"><image class="ax-img shown" href="assets/arch/seq-01.webp" x="118" y="84" width="82" height="70" preserveAspectRatio="xMidYMid slice"/><image class="ax-img" x="118" y="84" width="82" height="70" preserveAspectRatio="xMidYMid slice"/></g>
+          <g id="ax-s2" clip-path="url(#axs2)"><image class="ax-img shown" href="assets/arch/seq-02.webp" x="30" y="160" width="82" height="70" preserveAspectRatio="xMidYMid slice"/><image class="ax-img" x="30" y="160" width="82" height="70" preserveAspectRatio="xMidYMid slice"/></g>
+          <g id="ax-s3" clip-path="url(#axs3)"><image class="ax-img shown" href="assets/arch/seq-03.webp" x="118" y="160" width="82" height="70" preserveAspectRatio="xMidYMid slice"/><image class="ax-img" x="118" y="160" width="82" height="70" preserveAspectRatio="xMidYMid slice"/></g>
+          <rect class="ax-now" id="ax-tnow" x="118" y="160" width="82" height="70" rx="4"/>
+          <text class="ax-on" x="35" y="149">t−3</text><text class="ax-on" x="123" y="149">t−2</text><text class="ax-on" x="35" y="225">t−1</text><text class="ax-on" x="123" y="225">t</text>
+
+          <rect class="ax-box" x="16" y="256" width="200" height="90" rx="16"/>
+          <text class="ax-t" x="30" y="282">Executed actions</text>
+          <g clip-path="url(#axca)"><g id="ax-act"></g></g>
+          <text class="ax-m" x="104" y="320">a<tspan class="ax-sub" dy="4">t−4 … t−1</tspan></text>
+
+          <rect class="ax-box" x="16" y="362" width="200" height="64" rx="16"/>
+          <text class="ax-t" x="30" y="388">Score features</text>
+          <text class="ax-tag" x="200" y="388" text-anchor="end">frozen</text>
+          <rect class="c-score" x="30" y="399" width="12" height="12" rx="3"/>
+          <text class="ax-s" x="50" y="410">current frame</text>
+
+          <!-- encoder -->
+          <rect class="ax-box" x="246" y="44" width="210" height="196" rx="16"/>
+          <text class="ax-t" x="260" y="70">OpenCLIP ViT-L/14</text>
+          <rect class="ax-pill" x="260" y="82" width="152" height="20" rx="10"/>
+          <text class="ax-pill-t" x="272" y="96">last 16 blocks trained</text>
+          <g id="ax-tok" class="ax-tok"></g>
+          <text class="ax-tag" x="279" y="180" text-anchor="middle">t−3</text><text class="ax-tag" x="325" y="180" text-anchor="middle">t−2</text><text class="ax-tag" x="371" y="180" text-anchor="middle">t−1</text><text class="ax-tag" x="417" y="180" text-anchor="middle">t</text>
+          <text class="ax-s" x="260" y="222">68 tokens = 4 × (CLS + 4×4)</text>
+
+          <g transform="translate(0 16)">
+            <rect class="ax-box" x="246" y="256" width="210" height="74" rx="16"/>
+            <text class="ax-m ax-mt" x="260" y="284">W<tspan class="ax-sub" dy="4">cls</tspan><tspan dy="-4">, W</tspan><tspan class="ax-sub" dy="4">grid</tspan></text>
+            <text class="ax-tag" x="442" y="284" text-anchor="end">projections</text>
+            <g id="ax-proj"></g>
+            <text class="ax-tag" x="388" y="310">1,024-d</text>
+          </g>
+
+          <!-- policy -->
+          <rect class="ax-chip" x="546" y="-22" width="110" height="26" rx="13"/>
+          <g id="ax-noisechip"></g>
+          <text class="ax-m" x="594" y="-4">z<tspan class="ax-sub" dy="4">τ</tspan><tspan dy="-4">, τ</tspan></text>
+          <rect class="ax-dit" x="486" y="44" width="230" height="382" rx="18"/>
+          <text class="ax-t" x="500" y="70">DiT policy π<tspan class="ax-sub" dy="4">θ</tspan></text>
+          <text class="ax-s" x="500" y="90">18 layers · width 1,024</text>
+          <g id="ax-heads"></g>
+          <text class="ax-tag" x="586" y="114">16 heads</text>
+          <g id="ax-bars" class="ax-bars"></g>
+          <g id="ax-steps"></g>
+          <text class="ax-tag ax-hi" x="634" y="402">8 steps</text>
+
+          <!-- output -->
+          <rect class="ax-box" x="746" y="44" width="210" height="170" rx="16"/>
+          <text class="ax-t" x="760" y="70">Action chunk</text>
+          <text class="ax-tag" x="942" y="70" text-anchor="end">32 × 10</text>
+          <text class="ax-m" x="760" y="94">â<tspan class="ax-sub" dy="4">t … t+31</tspan></text>
+          <g clip-path="url(#axcc)"><g id="ax-chunk"></g></g>
+          <text class="ax-tag" x="760" y="176">t</text>
+          <text class="ax-tag" x="938" y="176" text-anchor="end">t+31</text>
+          <rect class="c-p" x="760" y="190" width="8" height="8" rx="2"/><text class="ax-tag" x="772" y="198">δp ×3</text>
+          <rect class="c-r" x="816" y="190" width="8" height="8" rx="2"/><text class="ax-tag" x="828" y="198">δR ×6</text>
+          <rect class="c-c" x="872" y="190" width="8" height="8" rx="2"/><text class="ax-tag" x="884" y="198">compat.</text>
+
+          <g transform="translate(0 8)">
+            <rect class="ax-box" x="746" y="238" width="210" height="180" rx="16"/>
+            <text class="ax-t" x="760" y="264">Decode a<tspan class="ax-sub" dy="4">t</tspan></text>
+            <text class="ax-m" x="760" y="292">a<tspan class="ax-sub" dy="4">j</tspan><tspan dy="-4"> = ½ (ẑ</tspan><tspan class="ax-sub" dy="4">j</tspan><tspan dy="-4"> + 1)</tspan></text>
+            <text class="ax-m" x="772" y="316">× (q<tspan class="ax-sub" dy="4">.99</tspan><tspan dy="-4"> − q</tspan><tspan class="ax-sub" dy="4">.01</tspan><tspan dy="-4">) + q</tspan><tspan class="ax-sub" dy="4">.01</tspan></text>
+            <rect class="ax-nbar" x="802" y="340" width="98" height="8" rx="4"/>
+            <text class="ax-tag" x="794" y="348" text-anchor="end">−1</text><text class="ax-tag" x="908" y="348">1</text>
+            <path class="ax-map" d="M802 348 L760 378 M900 348 L942 378"/>
+            <rect class="ax-qbar" x="760" y="378" width="182" height="8" rx="4"/>
+            <text class="ax-tag" x="760" y="404">q.01</text><text class="ax-tag" x="942" y="404" text-anchor="end">q.99</text>
+            <circle id="ax-dd" class="ax-dd" cx="0" cy="0" r="4.5"/>
+          </g>
+
+          <!-- the executed first column drops out of the chunk toward Decode -->
+          <g id="ax-fly" class="ax-fly"><g id="ax-flycells"></g><rect class="ax-run" x="758.6" y="104.6" width="7.2" height="58.6" rx="2"/></g>
+
+          <!-- environment -->
+          <rect class="ax-box" x="986" y="44" width="200" height="188" rx="16"/>
+          <text class="ax-t" x="1000" y="70">Executor</text>
+          <text class="ax-tag" x="1172" y="70" text-anchor="end">path check</text>
+          <text class="ax-m" x="1000" y="96">p′ = p + R δp</text>
+          <text class="ax-m" x="1000" y="117">R′ = R δR</text>
+          <g id="ax-cells"></g>
+          <path class="ax-no" d="M1033 186 L1148 140"/>
+          <path class="ax-x" d="M1096 157 l12 12 M1108 157 l-12 12"/>
+          <path class="ax-ok" d="M1033 186 H1144"/>
+          <circle class="ax-p" cx="1033" cy="186" r="4.5"/>
+          <circle class="ax-okdot" cx="1148" cy="186" r="4.5"/>
+
+          <g transform="translate(0 8)">
+            <rect class="ax-box" x="986" y="256" width="200" height="162" rx="16"/>
+            <text class="ax-t" x="1000" y="282">New view I<tspan class="ax-sub" dy="4">t+1</tspan></text>
+            <g id="ax-s4" clip-path="url(#axs4)"><image class="ax-img shown" href="assets/arch/seq-04.webp" x="1022" y="296" width="128" height="109" preserveAspectRatio="xMidYMid slice"/><image class="ax-img" x="1022" y="296" width="128" height="109" preserveAspectRatio="xMidYMid slice"/></g>
+            <rect class="ax-now" x="1022" y="296" width="128" height="109" rx="5"/>
+          </g>
+
+          <!-- inference arrows -->
+          <path class="ax-ar" d="M601 4 V40"/>
+          <path class="ax-ar" d="M216 142 H242"/>
+          <path class="ax-ar" d="M351 240 V268"/>
+          <path class="ax-ar" d="M456 309 H482"/>
+          <path class="ax-ar" d="M216 310 H223 Q231 310 231 318 V356 Q231 364 239 364 H482"/>
+          <path class="ax-ar" d="M216 394 H482"/>
+          <path class="ax-ar" d="M716 133 H742"/>
+          <path class="ax-ar" d="M763 214 V242"/>
+          <path class="ax-ar" d="M956 336 H963 Q971 336 971 328 V146 Q971 138 979 138 H982"/>
+          <path class="ax-ar" d="M1086 232 V260"/>
+          <path class="ax-loop" id="ax-looppath" d="M1086 426 V442 Q1086 450 1078 450 H-4 Q-12 450 -12 442 V150 Q-12 142 -4 142 H12"/>
+          <path class="ax-loop" d="M-12 301 H12"/>
+          <text class="ax-s" x="601" y="472" text-anchor="middle">↺ new view + executed action → history</text>
+
+          <!-- the new view travels back along the loop into the history -->
+          <g id="ax-courier" class="ax-courier">
+            <rect class="ax-cframe" x="-16" y="-14" width="32" height="28" rx="4"/>
+            <image id="ax-cimg" href="assets/arch/seq-04.webp" x="-14" y="-12" width="28" height="24" preserveAspectRatio="xMidYMid slice"/>
+            <animateMotion id="ax-cmove" dur="1.5s" begin="indefinite" fill="freeze" calcMode="spline" keyTimes="0;1" keyPoints="0;1" keySplines=".45 0 .25 1"><mpath href="#ax-looppath"/></animateMotion>
+          </g>
+
+          <!-- training -->
+          <path class="ax-split" d="M16 492 H1186"/>
+          <text class="ax-row" x="16" y="518">Training</text>
+
+          <rect class="ax-tr" x="16" y="530" width="262" height="134" rx="16"/>
+          <text class="ax-t" x="30" y="556">Motion windows</text>
+          <rect class="ax-src" x="30" y="568" width="60" height="18" rx="9"/><text class="ax-src-t" x="60" y="581" text-anchor="middle">Internet</text>
+          <rect class="ax-src" x="96" y="568" width="48" height="18" rx="9"/><text class="ax-src-t" x="120" y="581" text-anchor="middle">Game</text>
+          <rect class="ax-src" x="150" y="568" width="48" height="18" rx="9"/><text class="ax-src-t" x="174" y="581" text-anchor="middle">3DGS</text>
+          <g id="ax-win"></g>
+          <rect id="ax-bracket" class="ax-bracket" x="28" y="597" width="152.6" height="22" rx="3"/>
+          <rect class="c-past" x="30" y="633" width="8" height="8" rx="2"/><text class="ax-tag" x="42" y="641">past</text>
+          <rect class="c-fut" x="74" y="633" width="8" height="8" rx="2"/><text class="ax-tag" x="86" y="641">target z<tspan class="ax-sub" dy="3">0</tspan></text>
+          <rect class="c-miss" x="140" y="633" width="8" height="8" rx="2"/><text class="ax-tag" x="152" y="641">missing → masked</text>
+
+          <rect class="ax-tr" x="318" y="530" width="262" height="134" rx="16"/>
+          <text class="ax-t" x="332" y="556">Add noise</text>
+          <text class="ax-tag" id="ax-tval" x="566" y="556" text-anchor="end">t ~ U(0, 1)</text>
+          <g id="ax-noise"></g>
+          <text class="ax-op" x="400" y="595" text-anchor="middle">+</text>
+          <path class="ax-at" d="M471 590 H488"/>
+          <text class="ax-mtag" x="360" y="626" text-anchor="middle">z<tspan class="ax-sub" dy="3">0</tspan></text>
+          <text class="ax-mtag" x="440" y="626" text-anchor="middle">ε</text>
+          <text class="ax-mtag" x="520" y="626" text-anchor="middle">z<tspan class="ax-sub" dy="3">t</tspan></text>
+          <text class="ax-m" x="332" y="652">z<tspan class="ax-sub" dy="4">t</tspan><tspan dy="-4"> = (1 − t) z</tspan><tspan class="ax-sub" dy="4">0</tspan><tspan dy="-4"> + t ε</tspan></text>
+
+          <rect class="ax-tr" x="620" y="530" width="262" height="134" rx="16"/>
+          <text class="ax-t" x="634" y="556">Predict velocity</text>
+          <g id="ax-vel"></g>
+          <path class="ax-at" d="M693 590 H712"/>
+          <path class="ax-at" d="M761 590 H779"/>
+          <text class="ax-mtag" x="662" y="626" text-anchor="middle">z<tspan class="ax-sub" dy="3">t</tspan></text>
+          <text class="ax-mtag" x="737" y="626" text-anchor="middle">π<tspan class="ax-sub" dy="3">θ</tspan></text>
+          <text class="ax-mtag" x="810" y="626" text-anchor="middle">v<tspan class="ax-sub" dy="3">θ</tspan></text>
+          <text class="ax-m" x="634" y="652">v<tspan class="ax-sub" dy="4">θ</tspan><tspan dy="-4">(z</tspan><tspan class="ax-sub" dy="4">t</tspan><tspan dy="-4">, t)  ≈  ε − z</tspan><tspan class="ax-sub" dy="4">0</tspan></text>
+
+          <rect class="ax-tr" x="922" y="530" width="262" height="134" rx="16"/>
+          <text class="ax-t" x="936" y="556">Masked loss</text>
+          <g id="ax-mask"></g>
+          <rect class="ax-scan" x="934.6" y="565" width="7.2" height="62" rx="2"/>
+          <text class="ax-mtag" x="1124" y="600">M</text>
+          <text class="ax-m ax-ml" x="936" y="652">‖M ⊙ (v<tspan class="ax-sub" dy="4">θ</tspan><tspan dy="-4"> − (ε − z</tspan><tspan class="ax-sub" dy="4">0</tspan><tspan dy="-4">))‖² / ‖M‖</tspan><tspan class="ax-sub" dy="4">1</tspan></text>
+
+          <path class="ax-at" d="M278 597 H314"/>
+          <path class="ax-at" d="M580 597 H616"/>
+          <path class="ax-at" d="M882 597 H918"/>
+          </g>
+        </svg>
+      </div>
+      <p class="archx-hint" aria-hidden="true">Swipe sideways to see the whole diagram →</p>
+      <p class="caption">One step = δp (3) + δR (6) + 1 reserved channel. <button class="inline-btn" type="button" data-figure="architecture">Open paper Figure 4</button></p>
+    </div>
+
+    <figure class="paperfig paperfig-narrow reveal">
+      <button class="paperfig-btn" type="button" data-figure="architecture" aria-label="Open Figure 4 full size"><img src="assets/figs/fig07-policy.webp?v=1027d" alt="Figure 4 from the paper: (a) EZCAM-Policy, (b) the unified training framework" width="2400" height="1150" loading="lazy" decoding="async"></button>
+      <figcaption><b>Figure 4 in the paper.</b> (a) EZCAM-Policy. (b) Unified training framework. Click to enlarge.</figcaption>
+    </figure>
+
+    <!-- 11-12i: the two ablation tiles moved into a fold (user: 「把这俩也收起来变成折叠的吧」) -->
+    <details class="table1 fold reveal">
+      <summary>Ablations: training data, supervision, horizon and aesthetic prior</summary>
+      <div class="more-body bento">
+      <article class="tile span-3 reveal">
+        <p class="tile-kicker">Data ablation</p>
+        <h3 class="tile-title">Two sources beat one.</h3>
+        <div class="hbars" aria-label="Mean best-observed gain by training data: game and 3DGS only 0.4453; Internet only 0.4169; both 0.5126">
+          <div class="hbar"><span>Game + 3DGS only</span><div><i style="--v:.4453"></i></div><b>0.4453</b></div>
+          <div class="hbar"><span>Internet only</span><div><i style="--v:.4169"></i></div><b>0.4169</b></div>
+          <div class="hbar us"><span>Both</span><div><i style="--v:.5126"></i></div><b>0.5126</b></div>
+        </div>
+        <p class="tile-text small">Mean best-observed gain, same policy configuration (Table 3).</p>
+      </article>
+      <article class="tile span-3 reveal">
+        <p class="tile-kicker">Ablation · supervision</p>
+        <h3 class="tile-title">Follow the best branch.</h3>
+        <div class="hbars" aria-label="Mean best-observed gain by supervision: uniform window continuation 0.4022; branch-selected continuation 0.5126">
+          <div class="hbar"><span>Uniform windows</span><div><i style="--v:.4022"></i></div><b>0.4022</b></div>
+          <div class="hbar us"><span>Best branch</span><div><i style="--v:.5126"></i></div><b>0.5126</b></div>
+        </div>
+        <p class="tile-text small">Where recorded routes branch, the target is the continuation that reaches the highest score. AUC rises from 0.3208 to 0.3857; same 294 starts and 40 moves (Table S19).</p>
+      </article>
+      <article class="tile span-3 reveal">
+        <p class="tile-kicker">Ablation · prediction horizon</p>
+        <h3 class="tile-title">Plan 32 steps, not one.</h3>
+        <div class="hbars" aria-label="Mean best-observed gain by prediction horizon: one step 0.4549; 32 steps 0.5711">
+          <div class="hbar"><span>One step at a time</span><div><i style="--v:.4549"></i></div><b>0.4549</b></div>
+          <div class="hbar us"><span>32-step chunk</span><div><i style="--v:.5711"></i></div><b>0.5711</b></div>
+        </div>
+        <p class="tile-text small">Along a route only about half of single steps raise the score; over 32 steps, 86% of game windows and 70% of 3DGS windows do. The 32-step target also beats every shorter horizon (Table 4, single-stage training).</p>
+      </article>
+      <article class="tile span-3 reveal">
+        <p class="tile-kicker">Ablation · aesthetic prior</p>
+        <h3 class="tile-title">It needs an eye for beauty.</h3>
+        <div class="hbars" aria-label="Mean best-observed gain after 40 moves on 30 unseen scenes: without score features 0.2770; without aesthetic pretraining 0.3044; EZCAM-Policy 0.3686">
+          <div class="hbar"><span>No score features</span><div><i style="--v:.2770"></i></div><b>0.2770</b></div>
+          <div class="hbar"><span>No aesthetic pretraining</span><div><i style="--v:.3044"></i></div><b>0.3044</b></div>
+          <div class="hbar us"><span>EZCAM-Policy</span><div><i style="--v:.3686"></i></div><b>0.3686</b></div>
+        </div>
+        <p class="tile-text small">Mean best-observed gain after 40 moves on 30 unseen scenes, 180 episodes (Table S22).</p>
+      </article>
+      </div>
+    </details>
+
+    <details class="table1 fold reveal">
+      <summary>Model details: sizes and the action decoder</summary>
+      <div class="more-body">
+        <div class="spec-grid">
+          <div class="spec"><b>4 + 4</b><span>frames + actions in</span></div>
+          <div class="spec"><b>68</b><span>visual tokens</span></div>
+          <div class="spec"><b>18</b><span>DiT layers</span></div>
+          <div class="spec"><b>32 → 1</b><span>planned → executed</span></div>
+          <div class="spec"><b>8</b><span>decoding steps</span></div>
+          <div class="spec"><b>10-D</b><span>per increment</span></div>
+        </div>
+        <p class="caption">927M parameters; 1.78 GiB of GPU memory in FP16; sub-second decisions on the drone's onboard NVIDIA Orin NX.</p>
+        <div class="bento">
+          <article class="tile span-6">
+            <p class="tile-kicker">From numbers to motion</p>
+            <h3 class="tile-title">Same executor as every baseline.</h3>
+            <p class="math math-lg">a<sub>j</sub> = ½ (ẑ<sub>j</sub> + 1)(q<sub>.99,j</sub> − q<sub>.01,j</sub>) + q<sub>.01,j</sub></p>
+            <p class="tile-text">The same geometric executor as every baseline moves the camera.</p>
+          </article>
+        </div>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- 11-12d: the Demo section (Gaussian reveal + Films tab) was removed; every film has its card in its own section -->
+<section class="closing" aria-labelledby="closing-title">
+  <div class="closing-bg" aria-hidden="true"><img src="assets/web/overview/aesthetic-hd-v2/re9-side/08.webp" alt="" loading="lazy" decoding="async"></div>
+  <div class="wrap closing-copy">
+    <p class="hero-kicker reveal">EZCAM</p>
+    <h2 class="h2 reveal" id="closing-title">The next great photograph<br><span class="grad-warm">begins with a move.</span></h2>
+    <div class="hero-actions reveal">
+      <span class="pill pill-soon" aria-disabled="true">Paper<small>soon</small></span>
+    </div>
+    <p class="closing-note">Background: the final key view of a recorded RE9 side-street route, score 7.06.</p>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <!-- 11-15e: the footnotes and their six markers are removed (user: 「直接删掉」) -->
+    <div class="foot-bottom">
+      <!-- 11-17a: the Shanghai AI Lab mark is removed everywhere (nav, menu, hero, footer); OpenFly stays -->
+      <div class="brands foot-brands">
+        <span class="brand-team" role="img" aria-label="OpenFly"><span class="brand-word">Open<b>Fly</b></span></span>
+      </div>
+      <p><b>EZCAM</b> · EZCAM-Data, EZCAM-Bench and EZCAM-Policy for embodied photography</p>
+      <p>Research in static reconstructed environments. Source media, game assets and pretrained models remain subject to their respective terms; the stated source agreements permit non-commercial research use. Physical deployment requires safeguards beyond point-camera simulation.</p>
+      <p class="foot-links"><a href="#top">Back to top</a><a id="host-mirror" hidden></a></p>
+    </div>
+    <div class="cite" id="cite">
+      <div class="cite-head"><h2 class="cite-title">Cite</h2></div>
+      <p class="cite-note">Paper and BibTeX: coming soon.</p>
+      <p class="cite-note">Data on <a href="https://huggingface.co/datasets/xkqin/EZCAM" target="_blank" rel="noopener">Hugging Face</a>. Code: coming soon.</p>
+    </div>
+  </div>
+</footer>
+
+<dialog id="media-dialog" class="dialog" aria-labelledby="dialog-title">
+  <div class="dialog-bar"><h2 id="dialog-title">Film</h2><button class="round-btn dialog-close" type="button" aria-label="Close"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg></button></div>
+  <div id="dialog-content" class="dialog-content"></div>
+  <p id="dialog-caption" class="dialog-caption"></p>
+</dialog>
+</body>
+</html>
