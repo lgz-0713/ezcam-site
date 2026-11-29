@@ -1063,8 +1063,12 @@ a.pill:hover { background: rgba(255, 255, 255, .22); border-color: rgba(255, 255
 /* 11-08j (user: 「首页弄成类似这种的吧」 / 「我只是说形式参考 外表是我们的」): the paper-header FORM only (project line,
    title, authors, affiliations, link row) in EZCAM's own look: gradient type, white primary button, glass pills. */
 .hero-eyebrow { display: inline-block; margin: 0 0 16px; font-family: var(--font-display); font-weight: 600; font-size: clamp(19px, 2vw, 24px); letter-spacing: -0.01em; background-image: var(--grad-warm); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
-.hero-authors { margin: 26px 0 0; font-size: clamp(17px, 1.6vw, 21px); font-weight: 500; color: #f5f5f7; text-shadow: 0 1px 14px rgba(0, 0, 0, .55); }
-.hero-affil { margin: 8px 0 0; font-size: 14px; color: rgba(245, 245, 247, .72); text-shadow: 0 1px 12px rgba(0, 0, 0, .55); }
+.hero-authors { margin: 26px auto 0; max-width: 820px; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; font-size: clamp(16px, 1.55vw, 20px); font-weight: 500; line-height: 1.45; color: #f5f5f7; text-shadow: 0 1px 14px rgba(0, 0, 0, .55); }
+.hero-affil { margin: 10px auto 0; max-width: 860px; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 16px; font-size: 13.5px; line-height: 1.5; color: rgba(245, 245, 247, .76); text-shadow: 0 1px 12px rgba(0, 0, 0, .55); }
+.hero-authors sup, .hero-affil sup { font-size: 0.68em; line-height: 0; vertical-align: 0.35em; opacity: .88; }
+.hero-authors sup { margin-left: 1px; }
+.hero-affil sup { margin-right: 2px; }
+.hero-affil-note { opacity: .9; }
 .hero-paper .hero-actions { margin-top: 30px; gap: 12px; }
 .pill-ico { gap: 9px; cursor: pointer; font-family: inherit; }
 .pill-ico svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
