@@ -1168,22 +1168,26 @@ a.pill:hover { background: rgba(255, 255, 255, .22); border-color: rgba(255, 255
 .brand-lab { display: block; height: 30px; width: auto; }
 .brand-sep { display: block; width: 1px; height: 28px; background: rgba(255, 255, 255, .32); }
 .brand-team { display: inline-flex; align-items: center; gap: 9px; line-height: 1; white-space: nowrap; }
+.brand-logo { display: block; height: 42px; width: auto; }
 .brand-word { font-family: var(--font-display); font-size: 27px; font-weight: 400; letter-spacing: -0.025em; }
 .brand-word b { font-weight: 800; }
 .brand-tag { padding: 4px 7px 3px; border: 1px solid rgba(255, 255, 255, .42); border-radius: 5px; font-size: 10px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: rgba(245, 245, 247, .82); }
-.hero-brands { margin-top: 34px; opacity: .94; filter: drop-shadow(0 1px 10px rgba(0, 0, 0, .45)); } /* 11-09: takes the place of the removed proof strip */
+.hero-brands { margin-top: 30px; opacity: .96; filter: drop-shadow(0 2px 12px rgba(0, 0, 0, .5)); } /* 11-09: takes the place of the removed proof strip */
 .hero-brands .brand-lab { height: 34px; }
 .hero-brands .brand-sep { height: 30px; }
+.hero-brands .brand-logo { height: 48px; }
 .hero-brands .brand-word { font-size: 30px; }
-.foot-brands { justify-content: flex-start; gap: 14px; margin-bottom: 6px; opacity: .85; }
+.foot-brands { justify-content: flex-start; gap: 14px; margin-bottom: 8px; opacity: .92; }
 .foot-brands .brand-lab { height: 24px; }
 .foot-brands .brand-sep { height: 22px; }
+.foot-brands .brand-logo { height: 36px; }
 .foot-brands .brand-word { font-size: 21px; }
 .foot-brands .brand-tag { font-size: 9px; padding: 3px 6px 2px; }
 /* in the top bar: the lab logo only (user 11-09), right of the section links; shown from 1024 px (at 960 the links wrapped) */
 .nav-brands { display: none; gap: 11px; margin-left: 6px; opacity: .9; }
 .nav-brands .brand-lab { height: 21px; }
 .nav-brands .brand-sep { height: 16px; }
+.nav-brands .brand-logo { height: 24px; }
 .nav-brands .brand-word { font-size: 16px; }
 .nav-brands .brand-tag { font-size: 7.5px; padding: 2px 4px 1px; border-radius: 4px; letter-spacing: .14em; }
 @media (min-width: 1024px) { .nav-brands { display: flex; } }
@@ -1192,12 +1196,14 @@ a.pill:hover { background: rgba(255, 255, 255, .22); border-color: rgba(255, 255
 .menu-brands { margin-top: auto; padding: 24px 0 8px; justify-content: flex-start; gap: 12px; opacity: .85; }
 .menu-brands .brand-lab { height: 22px; }
 .menu-brands .brand-sep { height: 20px; }
+.menu-brands .brand-logo { height: 30px; }
 .menu-brands .brand-word { font-size: 20px; }
 .menu-brands .brand-tag { font-size: 8.5px; padding: 3px 5px 2px; }
 @media (max-width: 733px) {
   .hero-brands { margin-top: 22px; gap: 12px; }
   .hero-brands .brand-lab { height: 22px; }
   .hero-brands .brand-sep { height: 20px; }
+  .hero-brands .brand-logo { height: 36px; }
   .hero-brands .brand-word { font-size: 20px; }
   .hero-brands .brand-tag { font-size: 8.5px; padding: 3px 5px 2px; }
 }
